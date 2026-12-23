@@ -135,15 +135,15 @@ footer a{text-underline-offset:4px}
 
 <div class="clipe" id="clipe">
   <div class="tela" id="tela">
-    <video id="loop" src="video/loop-praia.mp4?v=2" poster="img/quadros/poster.webp?v=2" autoplay muted loop playsinline></video>
-    <video id="filme" src="video/clipe.mp4?v=2" preload="none" playsinline></video>
+    <video id="loop" src="video/loop-praia.mp4?v=3" poster="img/quadros/poster.webp?v=3" autoplay muted loop playsinline></video>
+    <video id="filme" src="video/clipe.mp4?v=3" preload="none" playsinline></video>
     <button class="play" id="play"><span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Assistir ao clipe</span></button>
   </div>
   <div class="ficha"><p>Charles e Willian, o clipe de vocês tá pronto. Um dia inteiro de praia, da garagem até a fogueira.</p><p class="n">2min54, gravado em 22 de dezembro de 2026</p></div>
 </div>
 
 <section id="letra">
-  <div class="cab"><h2><img src="img/t-letra.webp" alt="Da letra pro quadro"></h2><p>O que vocês cantam aparece escrito na hora em que é cantado. Toque num quadro e o clipe começa dali.</p></div>
+  <div class="cab"><h2><img src="img/t-letra.webp" alt="Da letra pro quadro"></h2><p>O que vocês cantam aparece na tela na hora em que é cantado. Toque num quadro e o clipe começa dali.</p></div>
   <div class="fita" id="fita"></div>
 </section>
 
@@ -159,7 +159,7 @@ footer a{text-underline-offset:4px}
 
 <section id="luau">
   <div class="cab"><h2><img src="img/t-luau.webp" alt="E aí anoiteceu"></h2><p>Fogueira, violão e a turma em volta. É aqui que a noite acaba, e o clipe também.</p></div>
-  <div class="fogo"><video src="video/loop-luau.mp4?v=2" muted loop playsinline preload="none" id="fogo" aria-label="A turma no luau e o brinde da dupla"></video></div>
+  <div class="fogo"><video src="video/loop-luau.mp4?v=3" muted loop playsinline preload="none" id="fogo" aria-label="A turma no luau e o brinde da dupla"></video></div>
   <div class="fotos" id="g-luau"></div>
 </section>
 
@@ -196,7 +196,7 @@ function toca(t){
 $('#play').onclick = () => toca(0);
 QUADROS.forEach(([n,nome,t]) => {
   const b = document.createElement('button');
-  b.innerHTML = `<figure><img loading="lazy" src="img/quadros/${n}.webp?v=2" alt=""></figure><div><b>${nome}</b><time>${mmss(t)}</time></div>`;
+  b.innerHTML = `<figure><img loading="lazy" src="img/quadros/${n}.webp?v=3" alt=""></figure><div><b>${nome}</b><time>${mmss(t)}</time></div>`;
   b.onclick = () => toca(t); $('#fita').append(b);
 });
 
@@ -225,8 +225,8 @@ addEventListener('keydown', e => { if (lb.open && e.key === 'ArrowLeft') abre(at
 let x0 = 0; lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
 lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) abre(at + (d < 0 ? 1 : -1)); });
 
-const ARQ = [['Clipe em 1080p','mp4','83 MB','video/clipe.mp4?v=2']];
-if (LINK_4K) ARQ.unshift(['Clipe em 4K','mp4','1,1 GB',LINK_4K]);
+const ARQ = [['Clipe em 1080p','mp4','75 MB','video/clipe.mp4?v=3']];
+if (LINK_4K) ARQ.unshift(['Clipe em 4K','mp4','1,6 GB',LINK_4K]);
 if (LINK_FOTOS) ARQ.push(['Todas as fotos em alta','jpg','2,1 GB',LINK_FOTOS]);
 ARQ.forEach(([n,t,mb,u]) => { const a = document.createElement('a'); a.href = u; if (u.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } else a.download = u.includes('clipe') ? 'Charles e Willian - Brahma de frente pro bar.mp4' : ''; a.innerHTML = `<b>${n}</b><span>${t}, ${mb}</span><em>Baixar</em>`; $('#lista').append(a); });
 
