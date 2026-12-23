@@ -164,7 +164,7 @@ footer a{text-underline-offset:4px}
 </section>
 
 <section id="baixar">
-  <div class="cab"><h2><img src="img/t-baixar.webp" alt="Pode levar"></h2><p>O 1080p já serve pra WhatsApp e redes. Cada foto também baixa sozinha, é só abrir.</p></div>
+  <div class="cab"><h2><img src="img/t-baixar.webp" alt="Pode levar"></h2><p>O 4K é pra guardar e pro YouTube; o 1080p já serve pra WhatsApp e redes. O 4K e as fotos em alta abrem no Google Drive.</p></div>
   <div class="lista" id="lista"></div>
 </section>
 
@@ -180,7 +180,7 @@ footer a{text-underline-offset:4px}
 
 <script>
 // Links do Drive. Enquanto estiverem vazios, a linha não aparece na página.
-const LINK_4K = '', LINK_FOTOS = '';
+const LINK_4K = 'https://drive.google.com/file/d/1B0AV8oLdhUYe_rt8sOecCNOGwLODlnwQ/view', LINK_FOTOS = 'https://drive.google.com/drive/folders/1FJFl7IlkDaH_Vg6lc8HoA7CeU2Pe6201';
 const $ = s => document.querySelector(s);
 
 const QUADROS = [['errou','errou!',29.4],['kit','kit de verão',31.6],['chapeu','uns chapéu',35.2],['regata','umas regata',37],['caixas','10 caixas',37.9],['violao','violão',40.2],['partiu','partiu praia!',43.4],['marzao','aquele marzão',47.4],['chegar','acabou de chegar',74.5]];
@@ -226,9 +226,9 @@ let x0 = 0; lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {p
 lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) abre(at + (d < 0 ? 1 : -1)); });
 
 const ARQ = [['Clipe em 1080p','mp4','83 MB','video/clipe.mp4?v=2']];
-if (LINK_4K) ARQ.unshift(['Clipe em 4K','mp4','1,6 GB',LINK_4K]);
-if (LINK_FOTOS) ARQ.push(['Todas as fotos em alta','jpg','2 GB',LINK_FOTOS]);
-ARQ.forEach(([n,t,mb,u]) => { const a = document.createElement('a'); a.href = u; if (u.startsWith('http')) a.target = '_blank'; else a.download = u.includes('clipe') ? 'Charles e Willian - Brahma de frente pro bar.mp4' : ''; a.innerHTML = `<b>${n}</b><span>${t}, ${mb}</span><em>Baixar</em>`; $('#lista').append(a); });
+if (LINK_4K) ARQ.unshift(['Clipe em 4K','mp4','1,1 GB',LINK_4K]);
+if (LINK_FOTOS) ARQ.push(['Todas as fotos em alta','jpg','2,1 GB',LINK_FOTOS]);
+ARQ.forEach(([n,t,mb,u]) => { const a = document.createElement('a'); a.href = u; if (u.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } else a.download = u.includes('clipe') ? 'Charles e Willian - Brahma de frente pro bar.mp4' : ''; a.innerHTML = `<b>${n}</b><span>${t}, ${mb}</span><em>Baixar</em>`; $('#lista').append(a); });
 
 // o dia vai virando noite conforme a página desce
 const luau = $('#luau'), fotos = $('#praia'), fogo = $('#fogo');
