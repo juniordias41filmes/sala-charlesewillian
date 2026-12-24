@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brahma de frente pro bar · Charles & Willian | 41Filmes</title>
+<title>Brahma de frente pro mar · Charles & Willian | 41Filmes</title>
 <meta name="description" content="Videoclipe de Charles & Willian: o filme, as fotos e os arquivos pra baixar.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Brahma de frente pro bar · Charles & Willian">
+<meta property="og:title" content="Brahma de frente pro mar · Charles & Willian">
 <meta property="og:description" content="O clipe, as fotos e os arquivos pra baixar.">
 <meta property="og:image" content="https://charlesewillian.41filmes.com/img/og.jpg">
 <meta property="og:type" content="website">
@@ -129,14 +129,14 @@ footer a{text-underline-offset:4px}
 
 <main>
 <div class="titulo">
-  <h1 aria-label="Brahma de frente pro bar"><span class="q"><i>(</i>BRAHMA </span><span class="q">de frente </span><span class="q">pro BAR<i>)</i></span></h1>
+  <h1 aria-label="Brahma de frente pro mar"><span class="q"><i>(</i>BRAHMA </span><span class="q">de frente </span><span class="q">pro MAR<i>)</i></span></h1>
   <div class="assina"><img src="img/assinatura.webp" alt="Charles & Willian" width="1714" height="189"></div>
 </div>
 
 <div class="clipe" id="clipe">
   <div class="tela" id="tela">
     <video id="loop" src="video/loop-praia.mp4?v=3" poster="img/quadros/poster.webp?v=3" autoplay muted loop playsinline></video>
-    <video id="filme" src="video/clipe.mp4?v=3" preload="none" playsinline></video>
+    <video id="filme" src="video/clipe.mp4?v=4" preload="none" playsinline></video>
     <button class="play" id="play"><span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Assistir ao clipe</span></button>
   </div>
   <div class="ficha"><p>Charles e Willian, o clipe de vocês tá pronto. Um dia inteiro de praia, da garagem até a fogueira.</p><p class="n">2min54, gravado em 22 de dezembro de 2026</p></div>
@@ -225,10 +225,10 @@ addEventListener('keydown', e => { if (lb.open && e.key === 'ArrowLeft') abre(at
 let x0 = 0; lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
 lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) abre(at + (d < 0 ? 1 : -1)); });
 
-const ARQ = [['Clipe em 1080p','mp4','75 MB','video/clipe.mp4?v=3']];
+const ARQ = [['Clipe em 1080p','mp4','75 MB','video/clipe.mp4?v=4']];
 if (LINK_4K) ARQ.unshift(['Clipe em 4K','mp4','1,6 GB',LINK_4K]);
 if (LINK_FOTOS) ARQ.push(['Todas as fotos em alta','jpg','2,1 GB',LINK_FOTOS]);
-ARQ.forEach(([n,t,mb,u]) => { const a = document.createElement('a'); a.href = u; if (u.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } else a.download = u.includes('clipe') ? 'Charles e Willian - Brahma de frente pro bar.mp4' : ''; a.innerHTML = `<b>${n}</b><span>${t}, ${mb}</span><em>Baixar</em>`; $('#lista').append(a); });
+ARQ.forEach(([n,t,mb,u]) => { const a = document.createElement('a'); a.href = u; if (u.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } else a.download = u.includes('clipe') ? 'Charles e Willian - Brahma de frente pro mar.mp4' : ''; a.innerHTML = `<b>${n}</b><span>${t}, ${mb}</span><em>Baixar</em>`; $('#lista').append(a); });
 
 // o dia vai virando noite conforme a página desce
 const luau = $('#luau'), fotos = $('#praia'), fogo = $('#fogo');
